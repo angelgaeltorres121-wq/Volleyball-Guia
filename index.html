@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VolleyGuide</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<!-- 🔝 NAVBAR -->
+<header class="navbar">
+    <h1 class="logo">VolleyGuide</h1>
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#reglas">Reglas</a></li>
+            <li><a href="#rotaciones">Rotaciones</a></li>
+            <li><a href="#posiciones">Posiciones</a></li>
+            <li><a href="#fundamentos">Fundamentos</a></li>
+            <li><a href="#estrategia">Estrategia</a></li>
+            <li><a href="#errores">Errores</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- 🏠 HERO -->
+<section id="inicio" class="hero">
+    <div class="hero-content">
+        <h2>Aprende Voleibol desde Cero</h2>
+        <p>Domina reglas, posiciones y fundamentos con una guía clara y completa</p>
+        <a href="#reglas" class="btn">Empezar</a>
+    </div>
+</section>
+
+<!-- 📏 REGLAS -->
+<section id="reglas" class="section">
+    <h2>Reglas Básicas</h2>
+    <div class="cards">
+
+        <div class="card">
+            <h3>Sistema de puntos</h3>
+            <p>El voleibol se juega en sets a 25 puntos con diferencia mínima de 2. El quinto set se juega a 15 puntos.</p>
+        </div>
+
+        <div class="card">
+            <h3>Faltas</h3>
+            <p>Doble golpe, tocar la red, invasión o retener el balón hacen que el punto sea para el rival.</p>
+        </div>
+
+        <div class="card">
+            <h3>Rotación</h3>
+            <p>Los jugadores rotan en sentido horario cada vez que recuperan el saque.</p>
+        </div>
+
+        <div class="card">
+            <h3>Líbero</h3>
+            <p>Jugador defensivo que no puede atacar ni bloquear, especializado en recepción.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 🔄 ROTACIONES -->
+<section id="rotaciones" class="section">
+    <h2>Rotaciones</h2>
+    <p>Las rotaciones ocurren cuando un equipo recupera el saque. Todos los jugadores se mueven una posición en sentido horario.</p>
+    <p>Hay 6 posiciones: delanteras (ataque) y traseras (defensa). Es obligatorio respetar el orden.</p>
+    <p>Los equipos se reorganizan rápidamente para mantener su sistema de juego.</p>
+</section>
+<div class="rotacion-container">
+    <div class="cancha" id="cancha-rotacion">
+        <div>4</div>
+        <div>3</div>
+        <div>2</div>
+        <div>5</div>
+        <div>6</div>
+        <div>1</div>
+    </div>
+
+    <button onclick="rotar()">Rotar 🔄</button>
+</div>
+
+<!-- 🏐 POSICIONES -->
+<section id="posiciones" class="section">
+    <h2>Posiciones</h2>
+
+    <div class="grid-posiciones">
+        <div class="card" onclick="abrirModal('modal-armador')">Armador</div>
+        <div class="card" onclick="abrirModal('modal-opuesto')">Opuesto</div>
+        <div class="card" onclick="abrirModal('modal-central')">Central</div>
+        <div class="card" onclick="abrirModal('modal-receptor')">Receptor</div>
+        <div class="card" onclick="abrirModal('modal-libero')">Líbero</div>
+    </div>
+</section>
+
+<!-- 🎯 FUNDAMENTOS -->
+<section id="fundamentos" class="section">
+    <h2>Fundamentos</h2>
+    <div class="cards">
+
+        <div class="card">
+            <img src="img/saque.jpg" alt="Saque">
+            <h3>Saque</h3>
+            <p>Inicia el punto. Puede ser bajo, flotado o en salto.</p>
+        </div>
+
+        <div class="card">
+            <img src="img/recepcion.jpg" alt="Recepción">
+            <h3>Recepción</h3>
+            <p>Se realiza con antebrazos para controlar el saque.</p>
+        </div>
+
+        <div class="card">
+            <img src="img/pase.jpg" alt="Pase">
+            <h3>Pase</h3>
+            <p>Permite organizar el ataque con precisión.</p>
+        </div>
+
+        <div class="card">
+            <img src="img/remate.jpg" alt="Remate">
+            <h3>Remate</h3>
+            <p>Golpe ofensivo para anotar puntos.</p>
+        </div>
+
+        <div class="card">
+            <img src="img/bloqueo.jpg" alt="Bloqueo">
+            <h3>Bloqueo</h3>
+            <p>Defensa en la red contra ataques rivales.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 🧠 ESTRATEGIA -->
+<section id="estrategia" class="section">
+    <h2>Estrategia</h2>
+
+    <h3>Sistema 5-1</h3>
+    <p>
+        El sistema 5-1 utiliza un solo armador en la cancha. Este jugador siempre es el encargado
+        de distribuir el balón, sin importar su posición en la rotación.
+    </p>
+    <p>
+        Cuando el armador está en la zona delantera, el equipo tiene 2 atacantes en la red.
+        Cuando está en la zona trasera, el equipo tiene 3 atacantes disponibles, lo que hace
+        el ataque más variado.
+    </p>
+    <p>
+        Ventajas:
+        - Mayor control del juego
+        - Mejor coordinación ofensiva
+    </p>
+    <p>
+        Desventajas:
+        - Dependencia de un solo armador
+        - Menos opciones de ataque cuando está adelante
+    </p>
+
+    <h3>Sistema 6-2</h3>
+    <p>
+        El sistema 6-2 utiliza dos armadores. El jugador que está en la zona trasera actúa como armador,
+        mientras que el que está adelante funciona como atacante.
+    </p>
+    <p>
+        Esto permite tener siempre 3 atacantes en la red, lo que hace el sistema muy ofensivo.
+    </p>
+    <p>
+        Ventajas:
+        - Siempre 3 opciones de ataque
+        - Juego más agresivo
+    </p>
+    <p>
+        Desventajas:
+        - Requiere mayor coordinación
+        - Los armadores deben saber atacar
+    </p>
+
+    <h3>Organización del equipo</h3>
+    <p>
+        Más allá del sistema, la comunicación es clave. Los jugadores deben hablar constantemente
+        para evitar errores y cubrir espacios.
+    </p>
+    <p>
+        La defensa también depende de la posición del bloqueo. Un buen equipo ajusta su posición
+        según el ataque rival.
+    </p>
+</section>
+
+<!-- ❌ ERRORES -->
+<section id="errores" class="section">
+    <h2>Errores Comunes</h2>
+
+    <ul>
+        <li>
+            <strong>Doble golpe:</strong>
+            Ocurre cuando un jugador golpea el balón dos veces seguidas de forma ilegal,
+            especialmente en el pase. Suele pasar por mala técnica o falta de control.
+        </li>
+
+        <li>
+            <strong>Mala rotación:</strong>
+            No respetar el orden de rotación provoca una falta automática.
+            Es importante conocer bien tu posición antes del saque.
+        </li>
+
+        <li>
+            <strong>Tocar la red:</strong>
+            Si un jugador toca la red mientras participa en la jugada,
+            el punto es para el rival. Esto suele ocurrir en bloqueos o remates mal controlados.
+        </li>
+
+        <li>
+            <strong>Falta de comunicación:</strong>
+            No avisar quién va por el balón genera confusión y errores.
+            Es uno de los problemas más comunes en equipos principiantes.
+        </li>
+
+        <li>
+            <strong>Mala posición defensiva:</strong>
+            Estar mal ubicado en la cancha hace que sea más difícil responder a los ataques.
+            La anticipación es clave.
+        </li>
+
+        <li>
+            <strong>Golpear el balón fuera:</strong>
+            Un remate mal dirigido puede salir fuera de la cancha y regalar el punto al rival.
+        </li>
+
+        <li>
+            <strong>No cubrir el ataque:</strong>
+            Después de un remate, el equipo debe estar listo para reaccionar si el balón regresa.
+            No hacerlo deja espacios libres.
+        </li>
+    </ul>
+</section>
+
+<!-- 🔻 FOOTER -->
+<footer>
+    <p>© 2026 VolleyGuia By: Angel Torres</p>
+</footer>
+
+<!-- 🧩 MODALES -->
+
+<div id="modal-armador" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2>Armador (Colocador)</h2>
+
+        <p><strong>Función:</strong> Es el cerebro del equipo. Decide cómo distribuir el balón y organiza el ataque.</p>
+
+        <p><strong>Zonas clave:</strong> 2 y 3</p>
+
+        <div class="cancha">
+            <div>4</div>
+            <div class="activa">3</div>
+            <div class="activa">2</div>
+            <div>5</div>
+            <div>6</div>
+            <div>1</div>
+        </div>
+
+        <p><strong>Habilidades clave:</strong></p>
+        <ul>
+            <li>Precisión en el pase</li>
+            <li>Rapidez de decisión</li>
+            <li>Lectura del bloqueo rival</li>
+        </ul>
+
+        <p><strong>Relación con el equipo:</strong> Se coordina con todos los atacantes. Es el punto de conexión entre defensa y ataque.</p>
+
+        <p><strong>Errores comunes:</strong></p>
+        <ul>
+            <li>Pases imprecisos</li>
+            <li>Volverse predecible</li>
+            <li>Mala toma de decisiones</li>
+        </ul>
+    </div>
+</div>
+
+
+<div id="modal-opuesto" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2>Opuesto</h2>
+
+        <p><strong>Función:</strong> Principal atacante en situaciones difíciles. Suele resolver balones complicados.</p>
+
+        <p><strong>Zonas clave:</strong> 2 y 1</p>
+
+        <div class="cancha">
+            <div>4</div>
+            <div>3</div>
+            <div class="activa">2</div>
+            <div>5</div>
+            <div>6</div>
+            <div class="activa">1</div>
+        </div>
+
+        <p><strong>Habilidades clave:</strong></p>
+        <ul>
+            <li>Potencia en el remate</li>
+            <li>Bloqueo fuerte</li>
+            <li>Capacidad de resolver bajo presión</li>
+        </ul>
+
+        <p><strong>Relación con el equipo:</strong> Muy conectado con el armador, recibe balones en momentos clave.</p>
+
+        <p><strong>Errores comunes:</strong></p>
+        <ul>
+            <li>Depender solo de fuerza</li>
+            <li>Mala colocación en bloqueo</li>
+            <li>Errores en ataque forzado</li>
+        </ul>
+    </div>
+</div>
+
+<div id="modal-central" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2>Central</h2>
+
+        <p><strong>Función:</strong> Especialista en bloqueo y ataques rápidos.</p>
+
+        <p><strong>Zona principal:</strong> 3</p>
+
+        <div class="cancha">
+            <div>4</div>
+            <div class="activa">3</div>
+            <div>2</div>
+            <div>5</div>
+            <div>6</div>
+            <div>1</div>
+        </div>
+
+        <p><strong>Habilidades clave:</strong></p>
+        <ul>
+            <li>Salto alto</li>
+            <li>Velocidad de reacción</li>
+            <li>Lectura del juego</li>
+        </ul>
+
+        <p><strong>Relación con el equipo:</strong> Trabaja con el armador en jugadas rápidas y con otros bloqueadores.</p>
+
+        <p><strong>Errores comunes:</strong></p>
+        <ul>
+            <li>Llegar tarde al bloqueo</li>
+            <li>Mala coordinación ofensiva</li>
+            <li>Mal posicionamiento</li>
+        </ul>
+    </div>
+</div>
+
+
+<div id="modal-receptor" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2>Receptor</h2>
+
+        <p><strong>Función:</strong> Recibir el saque y atacar por las bandas.</p>
+
+        <p><strong>Zonas clave:</strong> 4 y 5</p>
+
+        <div class="cancha">
+            <div class="activa">4</div>
+            <div>3</div>
+            <div>2</div>
+            <div class="activa">5</div>
+            <div>6</div>
+            <div>1</div>
+        </div>
+
+        <p><strong>Habilidades clave:</strong></p>
+        <ul>
+            <li>Recepción precisa</li>
+            <li>Remate efectivo</li>
+            <li>Resistencia física</li>
+        </ul>
+
+        <p><strong>Relación con el equipo:</strong> Trabaja con el líbero en recepción y con el armador en ataque.</p>
+
+        <p><strong>Errores comunes:</strong></p>
+        <ul>
+            <li>Mala recepción</li>
+            <li>Falta de consistencia</li>
+            <li>Errores en remate</li>
+        </ul>
+    </div>
+</div>
+
+<div id="modal-libero" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="cerrarModal()">&times;</span>
+        <h2>Líbero</h2>
+
+        <p><strong>Función:</strong> Especialista en defensa y recepción.</p>
+
+        <p><strong>Zona principal:</strong> 6</p>
+
+        <div class="cancha">
+            <div>4</div>
+            <div>3</div>
+            <div>2</div>
+            <div>5</div>
+            <div class="activa">6</div>
+            <div>1</div>
+        </div>
+
+        <p><strong>Habilidades clave:</strong></p>
+        <ul>
+            <li>Reflejos rápidos</li>
+            <li>Control del balón</li>
+            <li>Lectura del juego</li>
+        </ul>
+
+        <p><strong>Relación con el equipo:</strong> Trabaja con receptores y apoya al armador asegurando una buena recepción.</p>
+
+        <p><strong>Errores comunes:</strong></p>
+        <ul>
+            <li>Mala posición defensiva</li>
+            <li>Falta de comunicación</li>
+            <li>Intentar atacar (prohibido)</li>
+        </ul>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
